@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcela Fácil - Gestão de Vendas e Parcelas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ✅ HEADER */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            border-radius: 24px;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header .app-icon {
+            font-size: 72px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 8px;
+        }
+
+        .header .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ✅ SEÇÃO DE FUNCIONALIDADES */
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #2196F3;
+            margin: 60px 0 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card .icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            color: #2196F3;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ✅ SEÇÃO DE PLANOS */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            margin-bottom: 40px;
+        }
+
+        .plan-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid #e0e0e0;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .plan-card.destaque {
+            border-color: #2196F3;
+            background: linear-gradient(180deg, #E3F2FD 0%, #ffffff 30%);
+        }
+
+        .plan-card.destaque::before {
+            content: "MAIS POPULAR";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2196F3;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 50px;
+            letter-spacing: 1px;
+        }
+
+        .plan-card h3 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .plan-card .plan-desc {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 16px;
+        }
+
+        .plan-card .price {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2196F3;
+            margin-bottom: 4px;
+        }
+
+        .plan-card .price span {
+            font-size: 14px;
+            font-weight: 400;
+            color: #999;
+        }
+
+        .plan-card .price-note {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        .plan-card ul {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .plan-card ul li {
+            padding: 6px 0;
+            font-size: 14px;
+            color: #555;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .plan-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-card ul li .check {
+            color: #4CAF50;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .plan-card ul li .cross {
+            color: #ccc;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .btn-plan {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-plan.primary {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-plan.primary:hover {
+            background: #1976D2;
+        }
+
+        .btn-plan.secondary {
+            background: #E3F2FD;
+            color: #2196F3;
+        }
+
+        .btn-plan.secondary:hover {
+            background: #BBDEFB;
+        }
+
+        /* ✅ CTA FINAL */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            border-radius: 24px;
+            padding: 60px 20px;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .cta-section h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .cta-section p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .btn-download {
+            display: inline-block;
+            background: white;
+            color: #2196F3;
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-download:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ✅ FOOTER */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+            font-size: 13px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ✅ RESPONSIVO */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .header .subtitle {
+                font-size: 15px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .plan-card .price {
+                font-size: 28px;
+            }
+
+            .cta-section h2 {
+                font-size: 24px;
+            }
+
+            .btn-download {
+                padding: 14px 32px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ✅ HEADER -->
+        <div class="header">
+            <div class="app-icon">📱</div>
+            <h1>Parcela Fácil</h1>
+            <p class="subtitle">Gestão de Vendas e Parcelas para o seu Negócio</p>
+            <span class="badge">✅ Disponível no Google Play</span>
+        </div>
+
+        <!-- ✅ FUNCIONALIDADES -->
+        <h2 class="section-title">📋 Funcionalidades</h2>
+        <p class="section-subtitle">Tudo o que você precisa para organizar suas vendas em um só lugar</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon">📦</div>
+                <h3>Cadastro de Produtos</h3>
+                <p>Cadastre produtos com foto, código de barras, valor de custo e venda. Controle o estoque automaticamente.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">👤</div>
+                <h3>Gestão de Clientes</h3>
+                <p>Organize seus clientes com nome, CPF, WhatsApp e foto. Veja o histórico completo de compras.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">💰</div>
+                <h3>Vendas à Vista ou Parceladas</h3>
+                <p>Realize vendas com entrada e até 12 parcelas. Descontos e acréscimos automáticos.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">📲</div>
+                <h3>Cobrança via WhatsApp</h3>
+                <p>Envie lembretes de cobrança personalizados com o nome da sua empresa e do cliente.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">📊</div>
+                <h3>Relatórios Completos</h3>
+                <p>Lucro Real, Lucro Esperado, Faturamento, Total Recebido e a Receber. Gráficos e dashboard moderno.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">☁️</div>
+                <h3>Backup no Google Drive</h3>
+                <p>Seus dados seguros na nuvem. Backup manual ou automático (diário, 5, 10, 15 ou 30 dias).</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">📸</div>
+                <h3>Catálogo em PDF</h3>
+                <p>Gere um catálogo profissional com foto, nome e preço dos produtos para compartilhar.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">📤</div>
+                <h3>Exportação CSV</h3>
+                <p>Exporte clientes, produtos, vendas e parcelas para Excel com um toque.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">🔍</div>
+                <h3>Leitor de Código de Barras</h3>
+                <p>Cadastre produtos rapidamente escaneando o código de barras com a câmera.</p>
+            </div>
+        </div>
+
+        <!-- ✅ PLANOS -->
+        <h2 class="section-title">💎 Planos e Preços</h2>
+        <p class="section-subtitle">Escolha o plano ideal para o seu negócio</p>
+
+        <div class="plans-grid">
+            <!-- Plano Grátis -->
+            <div class="plan-card">
+                <h3>Grátis</h3>
+                <p class="plan-desc">Para começar a organizar</p>
+                <div class="price">R$ 0<span>/mês</span></div>
+                <p class="price-note">Para sempre</p>
+                <ul>
+                    <li><span class="check">✓</span> Até 10 produtos</li>
+                    <li><span class="check">✓</span> Até 10 clientes</li>
+                    <li><span class="check">✓</span> Vendas à vista e parceladas</li>
+                    <li><span class="check">✓</span> Relatórios básicos</li>
+                    <li><span class="cross">✗</span> Backup automático</li>
+                    <li><span class="cross">✗</span> Catálogo em PDF</li>
+                </ul>
+                <a href="#" class="btn-plan secondary">Baixar Grátis</a>
+            </div>
+
+            <!-- Plano Premium (Destaque) -->
+            <div class="plan-card destaque">
+                <h3>Premium</h3>
+                <p class="plan-desc">Para quem quer crescer</p>
+                <div class="price">R$ 19,90<span>/mês</span></div>
+                <p class="price-note">Cancele quando quiser</p>
+                <ul>
+                    <li><span class="check">✓</span> Produtos e clientes ilimitados</li>
+                    <li><span class="check">✓</span> Todos os relatórios</li>
+                    <li><span class="check">✓</span> Backup automático no Google Drive</li>
+                    <li><span class="check">✓</span> Catálogo em PDF ilimitado</li>
+                    <li><span class="check">✓</span> Exportação CSV</li>
+                    <li><span class="check">✓</span> Cobrança via WhatsApp</li>
+                    <li><span class="check">✓</span> Leitor de código de barras</li>
+                </ul>
+                <a href="#" class="btn-plan primary">Assinar Premium</a>
+            </div>
+
+            <!-- Plano Anual -->
+            <div class="plan-card">
+                <h3>Premium Anual</h3>
+                <p class="plan-desc">Economize 2 meses</p>
+                <div class="price">R$ 199,90<span>/ano</span></div>
+                <p class="price-note">Equivale a R$ 16,66/mês</p>
+                <ul>
+                    <li><span class="check">✓</span> Tudo do Premium Mensal</li>
+                    <li><span class="check">✓</span> 2 meses grátis</li>
+                    <li><span class="check">✓</span> Suporte prioritário</li>
+                    <li><span class="check">✓</span> Backup em nuvem prioritário</li>
+                </ul>
+                <a href="#" class="btn-plan secondary">Assinar Anual</a>
+            </div>
+        </div>
+
+        <!-- ✅ CTA FINAL -->
+        <div class="cta-section">
+            <h2>Pronto para organizar suas vendas?</h2>
+            <p>Baixe agora o Parcela Fácil e transforme a gestão do seu negócio.</p>
+            <a href="https://play.google.com/store/apps/details?id=com.kpekamobii.parcelafacil" class="btn-download">
+                📲 Baixar na Google Play
+            </a>
+        </div>
+
+        <!-- ✅ FOOTER -->
+        <div class="footer">
+            <p>© 2026 Parcela Fácil - Todos os direitos reservados.</p>
+            <p style="margin-top: 8px;">
+                <a href="politica-de-privacidade.html">Política de Privacidade</a> · 
+                <a href="#">Termos de Uso</a> · 
+                <a href="#">Contato</a>
+            </p>
+        </div>
+
+    </div>
+</body>
+</html>
