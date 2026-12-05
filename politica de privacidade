@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — Parcela Fácil</title>
+  <meta name="description" content="Política de Privacidade do aplicativo Parcela Fácil (Android). Saiba como tratamos seus dados, publicidade (AdMob), assinatura, backup no Google Drive e mais." />
+  <meta name="theme-color" content="#1565C0" />
+
+  <style>
+    /* ===== Base ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #12263a;
+      --ink-soft: #334e68;
+      --muted: #5c7186;
+      --line: #e3eaf2;
+      --brand: #1565c0;
+      --brand-2: #1e88e5;
+      --brand-soft: #eaf3ff;
+      --radius: 18px;
+      --shadow: 0 18px 40px -24px rgba(10, 37, 64, .35);
+      --max: 880px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 400px at 50% -160px, #d9e9ff 0%, transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
+      padding: 24px 16px 56px;
+    }
+
+    .wrap { max-width: var(--max); margin: 0 auto; }
+
+    /* ===== Cabeçalho ===== */
+    header.hero {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+      color: #fff;
+      border-radius: 26px;
+      padding: 34px 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    header.hero::after {
+      content: "";
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 220px; height: 220px;
+      background: rgba(255,255,255,.12);
+      border-radius: 50%;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .logo {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.28);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 18px; letter-spacing: .5px;
+      backdrop-filter: blur(4px);
+    }
+    .brand-name { font-weight: 700; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; opacity: .95; }
+    h1 { font-size: clamp(1.55rem, 4vw, 2.1rem); margin: 0 0 8px; letter-spacing: -.02em; line-height: 1.2; }
+    .hero p { margin: 0; color: rgba(255,255,255,.88); font-size: .98rem; max-width: 62ch; }
+    .updated {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 18px; padding: 7px 14px; border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.25);
+      font-size: .82rem; font-weight: 600; letter-spacing: .02em;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #7CFC9A; box-shadow: 0 0 0 3px rgba(124,252,154,.25); }
+
+    /* ===== Cartões / Seções ===== */
+    main { display: grid; gap: 18px; }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 26px 22px;
+      box-shadow: 0 10px 30px -24px rgba(10, 37, 64, .35);
+    }
+
+    h2 {
+      font-size: 1.22rem;
+      margin: 0 0 12px;
+      letter-spacing: -.01em;
+      color: var(--ink);
+      display: flex; align-items: center; gap: 10px;
+    }
+    h2 .num {
+      flex: 0 0 auto;
+      width: 30px; height: 30px; border-radius: 10px;
+      background: var(--brand-soft); color: var(--brand);
+      display: grid; place-items: center;
+      font-size: .85rem; font-weight: 800;
+    }
+
+    p { margin: 0 0 12px; color: var(--ink-soft); }
+    p:last-child { margin-bottom: 0; }
+
+    ul { margin: 0 0 12px; padding-left: 1.25rem; color: var(--ink-soft); }
+    li { margin-bottom: 6px; }
+    li::marker { color: var(--brand); }
+
+    a { color: var(--brand); text-decoration: none; border-bottom: 1px solid rgba(21,101,192,.28); word-break: break-word; }
+    a:hover { border-bottom-color: var(--brand); }
+
+    code.inline {
+      background: #eef3f9; color: #1a3a5c;
+      padding: 2px 7px; border-radius: 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .88em;
+    }
+
+    /* ===== Destaque do trecho AdMob ===== */
+    .admob {
+      background: linear-gradient(180deg, #f4f9ff 0%, #ffffff 100%);
+      border: 1px solid #d6e7fb;
+      border-left: 6px solid var(--brand-2);
+      border-radius: 16px;
+      padding: 22px 22px 18px;
+      margin: 6px 0 4px;
+    }
+    .admob .tag {
+      display: inline-block;
+      background: var(--brand-soft); color: var(--brand);
+      font-size: .72rem; font-weight: 800; letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .admob p { color: var(--ink-soft); }
+    .admob .note {
+      margin-top: 14px;
+      background: #fff;
+      border: 1px solid #d6e7fb;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ===== Tabela simples ===== */
+    .table-scroll { overflow-x: auto; margin: 4px 0 6px; border-radius: 12px; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; font-size: .94rem; min-width: 520px; background: #fff; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f2f7fd; color: var(--ink); font-weight: 700; font-size: .85rem; letter-spacing: .02em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+    td { color: var(--ink-soft); }
+
+    /* ===== Rodapé ===== */
+    footer.rodape {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .86rem;
+      padding: 6px 8px;
+    }
+    footer.rodape strong { color: var(--ink); }
+
+    .contato {
+      margin-top: 16px;
+      background: #fff;
+      border: 1px dashed #cfe0f3;
+      border-radius: 14px;
+      padding: 16px 18px;
+      text-align: left;
+    }
+
+    /* ===== Responsivo ===== */
+    @media (max-width: 560px) {
+      body { padding: 16px 12px 40px; }
+      header.hero { padding: 26px 20px 24px; border-radius: 22px; }
+      section.card { padding: 20px 18px 18px; border-radius: 16px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      header.hero { box-shadow: none; border-radius: 0; }
+      section.card { box-shadow: none; border-color: #ddd; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- ================= CABEÇALHO ================= -->
+    <header class="hero">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">PF</div>
+        <span class="brand-name">Parcela Fácil</span>
+      </div>
+      <h1>Política de Privacidade</h1>
+      <p>
+        Esta Política de Privacidade descreve como o aplicativo <strong>Parcela Fácil</strong>
+        (Android) coleta, usa, armazena e protege as informações dos seus usuários.
+      </p>
+      <div class="updated"><span class="dot"></span> Última atualização: abril de 2025</div>
+    </header>
+
+    <main>
+
+      <!-- ================= 1. INTRODUÇÃO ================= -->
+      <section class="card" id="introducao">
+        <h2><span class="num">1</span> Introdução</h2>
+        <p>
+          O <strong>Parcela Fácil</strong> é um aplicativo de gestão de vendas, clientes, produtos e parcelas,
+          destinado a pequenos negócios. Ao utilizar o aplicativo, você concorda com as práticas descritas
+          nesta Política de Privacidade.
+        </p>
+        <p>
+          Recomendamos a leitura integral deste documento. Caso não concorde com algum ponto, orientamos
+          que interrompa o uso do aplicativo.
+        </p>
+      </section>
+
+      <!-- ================= 2. DADOS COLETADOS ================= -->
+      <section class="card" id="dados-coletados">
+        <h2><span class="num">2</span> Dados que coletamos</h2>
+        <p>O Parcela Fácil pode tratar as seguintes categorias de dados:</p>
+        <ul>
+          <li><strong>Dados de cadastro:</strong> nome, e-mail e senha (armazenada de forma criptografada via Firebase Auth).</li>
+          <li><strong>Dados do perfil e da empresa:</strong> nome, CPF, endereço, telefone e informações do negócio.</li>
+          <li><strong>Dados operacionais:</strong> clientes, produtos, vendas, parcelas, compras, investimentos e categorias cadastradas por você.</li>
+          <li><strong>Dados de uso e diagnósticos:</strong> informações técnicas sobre o funcionamento do app, utilizadas para melhorias e correção de falhas.</li>
+          <li><strong>Dados de publicidade:</strong> ID de publicidade (Advertising ID), endereço IP e dados de uso, conforme detalhado na seção 5.</li>
+        </ul>
+      </section>
+
+      <!-- ================= 3. FINALIDADE ================= -->
+      <section class="card" id="finalidade">
+        <h2><span class="num">3</span> Como usamos seus dados</h2>
+        <p>Os dados tratados pelo Parcela Fácil são utilizados para:</p>
+        <ul>
+          <li>Autenticar o acesso e manter sua conta segura;</li>
+          <li>Armazenar e sincronizar as informações do seu negócio;</li>
+          <li>Gerar relatórios, históricos e funcionalidades de gestão;</li>
+          <li>Realizar backup dos dados no Google Drive (quando habilitado por você);</li>
+          <li>Processar e validar a assinatura Premium via Google Play Billing;</li>
+          <li>Exibir anúncios por meio do Google AdMob;</li>
+          <li>Cumprir obrigações legais e regulatórias.</li>
+        </ul>
+      </section>
+
+      <!-- ================= 4. ARMAZENAMENTO ================= -->
+      <section class="card" id="armazenamento">
+        <h2><span class="num">4</span> Armazenamento e segurança</h2>
+        <p>
+          Os dados operacionais do aplicativo são armazenados localmente em um banco de dados
+          <strong>Room</strong> no próprio dispositivo. Dados de perfil e empresa podem ser
+          sincronizados com o <strong>Firestore</strong>. O backup, quando ativado pelo usuário,
+          é realizado na pasta privada do aplicativo no <strong>Google Drive</strong>
+          (<code class="inline">appDataFolder</code>), mantendo apenas os 7 backups mais recentes.
+        </p>
+        <p>
+          Adotamos medidas técnicas e organizacionais para proteger suas informações contra acessos
+          não autorizados, perda, alteração ou destruição.
+        </p>
+      </section>
+
+      <!-- ================= 5. PUBLICIDADE E IDENTIFICADORES (TRECHO SOLICITADO) ================= -->
+      <section class="card" id="publicidade">
+        <h2><span class="num">5</span> Publicidade e identificadores</h2>
+
+        <div class="admob">
+          <span class="tag">Google AdMob</span>
+
+          <p>
+            Este aplicativo utiliza o <strong>Google AdMob</strong> para exibir anúncios. A AdMob e seus parceiros podem coletar e usar o <strong>ID de publicidade (Advertising ID)</strong> do dispositivo, endereço IP e dados de uso para exibir anúncios, inclusive personalizados.
+          </p>
+          <p>
+            Esses dados são tratados de acordo com a política de privacidade do Google
+            (<a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/ads</a>).
+          </p>
+          <p>
+            O usuário pode redefinir ou desativar o ID de publicidade nas configurações do Android.
+          </p>
+
+          <div class="note">
+            O Parcela Fácil não vende nem compartilha dados pessoais de seus clientes com terceiros.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 6. ASSINATURA ================= -->
+      <section class="card" id="assinatura">
+        <h2><span class="num">6</span> Assinatura e pagamentos</h2>
+        <p>
+          O Parcela Fácil oferece um plano <strong>Premium</strong> por meio do
+          <strong>Google Play Billing</strong> (produto <code class="inline">planopremiumvp</code>).
+          O processamento do pagamento é realizado exclusivamente pelo Google Play. O aplicativo
+          não armazena dados de cartão de crédito ou informações financeiras sensíveis.
+        </p>
+        <p>
+          O status da assinatura é verificado localmente e, periodicamente, junto ao Google Play
+          para liberar os recursos Premium.
+        </p>
+      </section>
+
+      <!-- ================= 7. COMPARTILHAMENTO ================= -->
+      <section class="card" id="compartilhamento">
+        <h2><span class="num">7</span> Compartilhamento de dados</h2>
+        <p>
+          O Parcela Fácil não vende dados pessoais. O compartilhamento ocorre apenas com os
+          prestadores de serviço necessários ao funcionamento do aplicativo:
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Serviço</th>
+                <th>Finalidade</th>
+                <th>Dados envolvidos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Google Firebase Auth</td>
+                <td>Autenticação e login</td>
+                <td>E-mail e senha (criptografada)</td>
+              </tr>
+              <tr>
+                <td>Google Firestore</td>
+                <td>Sincronização de perfil e empresa</td>
+                <td>Nome, CPF, endereço, dados do negócio</td>
+              </tr>
+              <tr>
+                <td>Google Drive API</td>
+                <td>Backup dos dados (opcional)</td>
+                <td>Arquivos de backup do app</td>
+              </tr>
+              <tr>
+                <td>Google Play Billing</td>
+                <td>Processamento de assinatura</td>
+                <td>Informações da compra</td>
+              </tr>
+              <tr>
+                <td>Google AdMob</td>
+                <td>Exibição de anúncios</td>
+                <td>Advertising ID, IP, dados de uso</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top:12px;">
+          Também poderemos compartilhar dados quando exigido por lei ou ordem judicial.
+        </p>
+      </section>
+
+      <!-- ================= 8. DIREITOS ================= -->
+      <section class="card" id="direitos">
+        <h2><span class="num">8</span> Seus direitos</h2>
+        <p>Nos termos da Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018), você pode:</p>
+        <ul>
+          <li>Confirmar a existência de tratamento de seus dados;</li>
+          <li>Acessar, corrigir ou atualizar seus dados;</li>
+          <li>Solicitar a exclusão de dados pessoais, ressalvadas as obrigações legais;</li>
+          <li>Revogar o consentimento, quando aplicável;</li>
+          <li>Solicitar informações sobre o compartilhamento de dados.</li>
+        </ul>
+        <p>
+          Para exercer seus direitos, entre em contato pelos canais indicados na seção 10.
+        </p>
+      </section>
+
+      <!-- ================= 9. RETENÇÃO ================= -->
+      <section class="card" id="retencao">
+        <h2><span class="num">9</span> Retenção e exclusão</h2>
+        <p>
+          Seus dados são mantidos enquanto a conta estiver ativa ou pelo período necessário ao
+          cumprimento de obrigações legais. Ao solicitar a exclusão da conta, os dados pessoais
+          são removidos, salvo quando a retenção for exigida por lei.
+        </p>
+        <p>
+          Os backups no Google Drive são mantidos conforme sua configuração no aplicativo e
+          podem ser excluídos a qualquer momento pelo próprio usuário.
+        </p>
+      </section>
+
+      <!-- ================= 10. CONTATO ================= -->
+      <section class="card" id="contato">
+        <h2><span class="num">10</span> Contato e atualizações</h2>
+        <p>
+          Esta Política pode ser atualizada periodicamente. A data da última atualização será
+          sempre exibida no topo desta página. Recomendamos revisá-la com regularidade.
+        </p>
+        <div class="contato">
+          <p style="margin-bottom:6px;"><strong>Canal de contato do Parcela Fácil:</strong></p>
+          <p style="margin-bottom:0;">
+            E-mail de suporte: <a href="mailto:suporte@parcelafacil.app">suporte@parcelafacil.app</a>
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="rodape">
+      <strong>Parcela Fácil</strong> — Política de Privacidade · Documento público e informativo.<br />
+      © 2026 Parcela Fácil. Todos os direitos reservados.
+    </footer>
+
+  </div>
+</body>
+</html>
