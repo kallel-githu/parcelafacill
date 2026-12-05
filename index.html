@@ -31,7 +31,7 @@
             background: linear-gradient(135deg, #2196F3, #1976D2);
             border-radius: 24px;
             color: white;
-            margin-bottom: 40px;
+            margin-bottom: 24px;
         }
 
         .header .app-icon {
@@ -57,6 +57,71 @@
             border-radius: 50px;
             font-size: 14px;
             font-weight: 500;
+        }
+
+        /* ✅ MENUS ABAIXO DO BANNER */
+        .menus-legais {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .menu-legal-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #ffffff;
+            border: 2px solid #e3eef9;
+            border-radius: 16px;
+            padding: 20px 22px;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .menu-legal-card:hover {
+            transform: translateY(-3px);
+            border-color: #2196F3;
+            box-shadow: 0 10px 24px rgba(33, 150, 243, 0.15);
+        }
+
+        .menu-legal-card .menu-legal-icon {
+            flex: 0 0 auto;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #E3F2FD;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .menu-legal-card .menu-legal-text {
+            flex: 1;
+        }
+
+        .menu-legal-card .menu-legal-text strong {
+            display: block;
+            font-size: 16px;
+            color: #1976D2;
+            margin-bottom: 2px;
+        }
+
+        .menu-legal-card .menu-legal-text span {
+            display: block;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .menu-legal-card .menu-legal-arrow {
+            flex: 0 0 auto;
+            color: #2196F3;
+            font-size: 20px;
+            font-weight: 700;
         }
 
         /* ✅ SEÇÃO DE FUNCIONALIDADES */
@@ -332,6 +397,16 @@
                 padding: 14px 32px;
                 font-size: 16px;
             }
+
+            .menu-legal-card {
+                padding: 16px 18px;
+            }
+
+            .menu-legal-card .menu-legal-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 22px;
+            }
         }
     </style>
 </head>
@@ -344,6 +419,27 @@
             <h1>Parcela Fácil</h1>
             <p class="subtitle">Gestão de Vendas e Parcelas para o seu Negócio</p>
             <span class="badge">✅ Disponível no Google Play</span>
+        </div>
+
+        <!-- ✅ MENUS ABAIXO DO BANNER -->
+        <div class="menus-legais">
+            <a href="politica-de-privacidade.html" class="menu-legal-card">
+                <div class="menu-legal-icon">🔒</div>
+                <div class="menu-legal-text">
+                    <strong>Política de Privacidade</strong>
+                    <span>Saiba como coletamos, usamos e protegemos seus dados.</span>
+                </div>
+                <span class="menu-legal-arrow">→</span>
+            </a>
+
+            <a href="exclusao-de-dados.html" class="menu-legal-card">
+                <div class="menu-legal-icon">🗑️</div>
+                <div class="menu-legal-text">
+                    <strong>Exclusão de Dados</strong>
+                    <span>Passo a passo para excluir sua conta e seus dados.</span>
+                </div>
+                <span class="menu-legal-arrow">→</span>
+            </a>
         </div>
 
         <!-- ✅ FUNCIONALIDADES -->
@@ -476,6 +572,7 @@
             <p>© 2026 Parcela Fácil - Todos os direitos reservados.</p>
             <p style="margin-top: 8px;">
                 <a href="politica-de-privacidade.html">Política de Privacidade</a> · 
+                <a href="exclusao-de-dados.html">Exclusão de Dados</a> · 
                 <a href="#">Termos de Uso</a> · 
                 <a href="#">Contato</a>
             </p>
