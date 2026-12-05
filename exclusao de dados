@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusão de Conta e Dados - Parcela Fácil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #2196F3;
+            margin-bottom: 30px;
+        }
+
+        .header .app-icon {
+            font-size: 56px;
+            margin-bottom: 8px;
+        }
+
+        .header h1 {
+            color: #2196F3;
+            font-size: 30px;
+            margin-bottom: 6px;
+        }
+
+        .header .app-name {
+            color: #666;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .header .update-date {
+            color: #999;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        h2 {
+            color: #2196F3;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        h3 {
+            color: #333;
+            font-size: 16px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 14px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin: 10px 0 18px 28px;
+        }
+
+        ul li, ol li {
+            margin-bottom: 6px;
+        }
+
+        .highlight {
+            background: #E3F2FD;
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 5px solid #2196F3;
+            margin: 18px 0;
+        }
+
+        .highlight p {
+            margin-bottom: 0;
+        }
+
+        .warning {
+            background: #FFF3E0;
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 5px solid #FF9800;
+            margin: 18px 0;
+        }
+
+        .warning p {
+            margin-bottom: 0;
+        }
+
+        .danger {
+            background: #FFEBEE;
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 5px solid #F44336;
+            margin: 18px 0;
+        }
+
+        .danger p {
+            margin-bottom: 0;
+        }
+
+        .contact-box {
+            background: #E8F5E9;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #4CAF50;
+            margin: 20px 0;
+        }
+
+        .contact-box p {
+            margin-bottom: 8px;
+        }
+
+        .contact-box strong {
+            color: #2E7D32;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #2196F3;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .step-box {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            border: 1px solid #e0e0e0;
+        }
+
+        .step-box .step-number {
+            display: inline-block;
+            background: #2196F3;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .step-box h4 {
+            display: inline;
+            color: #2196F3;
+            font-size: 16px;
+        }
+
+        .step-box p {
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-email {
+            display: inline-block;
+            background: #2196F3;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 16px 0;
+            transition: background 0.2s;
+        }
+
+        .btn-email:hover {
+            background: #1976D2;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            h2 {
+                font-size: 17px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Cabeçalho -->
+        <div class="header">
+            <div class="app-icon">🗑️</div>
+            <h1>Exclusão de Conta e Dados</h1>
+            <div class="app-name">📱 Parcela Fácil</div>
+            <div class="update-date">Última atualização: 04 de novembro de 2026</div>
+        </div>
+
+        <!-- Introdução -->
+        <p>
+            O <strong>Parcela Fácil</strong> respeita o seu direito à privacidade e à exclusão dos seus dados pessoais, conforme a <strong>Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018)</strong> e as diretrizes do Google Play.
+        </p>
+        <p>
+            Esta página explica como você pode solicitar a exclusão da sua conta e de todos os dados associados ao aplicativo Parcela Fácil.
+        </p>
+
+        <!-- 1. O que será excluído -->
+        <h2>1. O que será excluído</h2>
+        <p>
+            Ao solicitar a exclusão da conta, os seguintes dados serão <strong>permanentemente removidos</strong>:
+        </p>
+
+        <table>
+            <tr>
+                <th>Tipo de Dado</th>
+                <th>O que é excluído</th>
+            </tr>
+            <tr>
+                <td><strong>Conta de usuário</strong></td>
+                <td>E-mail, ID da conta Google, nome do perfil, telefone</td>
+            </tr>
+            <tr>
+                <td><strong>Dados da empresa</strong></td>
+                <td>Nome da empresa, CNPJ, endereço, telefone e e-mail</td>
+            </tr>
+            <tr>
+                <td><strong>Clientes</strong></td>
+                <td>Nome, apelido, CPF/CNPJ, WhatsApp, e-mail, endereço, foto</td>
+            </tr>
+            <tr>
+                <td><strong>Produtos</strong></td>
+                <td>Nome, código de barras, categoria, valores, estoque, foto</td>
+            </tr>
+            <tr>
+                <td><strong>Vendas</strong></td>
+                <td>Registros de vendas, parcelas, pagamentos e histórico</td>
+            </tr>
+            <tr>
+                <td><strong>Compras</strong></td>
+                <td>Registros de compras e controle de investimento</td>
+            </tr>
+            <tr>
+                <td><strong>Backups</strong></td>
+                <td>Arquivos de backup no Google Drive (pasta do app)</td>
+            </tr>
+            <tr>
+                <td><strong>Perfil</strong></td>
+                <td>Nome, telefone e e-mail salvos no Room e Firestore</td>
+            </tr>
+        </table>
+
+        <div class="danger">
+            <p>
+                <strong>⚠️ ATENÇÃO:</strong> A exclusão é <strong>permanente e irreversível</strong>. Após a confirmação, não será possível recuperar os dados.
+            </p>
+        </div>
+
+        <!-- 2. Como solicitar a exclusão -->
+        <h2>2. Como solicitar a exclusão</h2>
+
+        <h3>Opção 1: Excluir diretamente no aplicativo (recomendado)</h3>
+
+        <div class="step-box">
+            <span class="step-number">1</span>
+            <h4>Abra o aplicativo Parcela Fácil</h4>
+            <p>Acesse a tela inicial do app no seu celular.</p>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">2</span>
+            <h4>Acesse o menu lateral</h4>
+            <p>Toque no ícone de menu (☰) no canto superior esquerdo.</p>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">3</span>
+            <h4>Toque em "Excluir Conta"</h4>
+            <p>Role o menu até encontrar a opção <strong>"Excluir Conta"</strong> (ícone de lixeira).</p>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">4</span>
+            <h4>Confirme a exclusão</h4>
+            <p>Leia o aviso e confirme a exclusão. Todos os dados serão removidos imediatamente.</p>
+        </div>
+
+        <h3>Opção 2: Solicitar por e-mail</h3>
+        <p>
+            Se você não conseguir acessar o aplicativo ou preferir solicitar por e-mail, envie uma mensagem para:
+        </p>
+
+        <div class="contact-box">
+            <p><strong>📧 E-mail:</strong> abasmith10@hotmail.com</p>
+            <p><strong>📱 WhatsApp:</strong> 98988490578</p>
+            <p><strong>Assunto:</strong> "Exclusão de Conta - Parcela Fácil"</p>
+            <p><strong>Inclua no e-mail:</strong></p>
+            <ul style="margin-top: 8px; margin-bottom: 0;">
+                <li>Nome completo cadastrado no app;</li>
+                <li>E-mail utilizado na conta Google;</li>
+                <li>Telefone cadastrado (se houver).</li>
+            </ul>
+        </div>
+
+        <div class="highlight">
+            <p>
+                <strong>📌 Prazo de resposta:</strong> Solicitações por e-mail serão processadas em até <strong>7 dias úteis</strong>. Você receberá uma confirmação quando a exclusão for concluída.
+            </p>
+        </div>
+
+        <!-- 3. Dados que podem ser retidos -->
+        <h2>3. Dados que podem ser retidos</h2>
+        <p>
+            Após a exclusão da conta, alguns dados podem ser <strong>retidos temporariamente</strong> para cumprir obrigações legais:
+        </p>
+
+        <table>
+            <tr>
+                <th>Dado</th>
+                <th>Motivo da Retenção</th>
+                <th>Prazo</th>
+            </tr>
+            <tr>
+                <td>Registros fiscais (vendas)</td>
+                <td>Obrigação legal (Receita Federal)</td>
+                <td>5 anos</td>
+            </tr>
+            <tr>
+                <td>Logs de acesso</td>
+                <td>Marco Civil da Internet (Lei nº 12.965/2014)</td>
+                <td>6 meses</td>
+            </tr>
+            <tr>
+                <td>Dados de backup no Google Drive</td>
+                <td>Removidos pelo usuário ou pelo prazo do Google</td>
+                <td>Até 30 dias</td>
+            </tr>
+        </table>
+
+        <div class="warning">
+            <p>
+                <strong>⚠️ Importante:</strong> Os backups no Google Drive <strong>não são excluídos automaticamente</strong> ao excluir a conta. Para removê-los, acesse o Google Drive com a mesma conta Google e exclua manualmente a pasta <strong>"ParcelaFacil_Backups"</strong>.
+            </p>
+        </div>
+
+        <!-- 4. Exclusão de dados sem excluir a conta -->
+        <h2>4. Exclusão de dados sem excluir a conta</h2>
+        <p>
+            Se você deseja excluir apenas <strong>alguns dados específicos</strong> sem excluir a conta inteira, pode fazer isso diretamente no aplicativo:
+        </p>
+        <ul>
+            <li><strong>Excluir clientes:</strong> Menu → Clientes → toque no cliente → botão "Excluir";</li>
+            <li><strong>Excluir produtos:</strong> Menu → Produtos → toque no produto → botão "Excluir";</li>
+            <li><strong>Excluir vendas:</strong> Menu → Vendas → toque na venda → botão "Excluir";</li>
+            <li><strong>Excluir backups:</strong> Menu → Backup → "Listar Backups" → selecione o backup → "Excluir".</li>
+        </ul>
+
+        <!-- 5. Seus direitos (LGPD) -->
+        <h2>5. Seus direitos (LGPD)</h2>
+        <p>
+            De acordo com a <strong>LGPD (Lei nº 13.709/2018)</strong>, você tem direito a:
+        </p>
+        <ul>
+            <li><strong>Confirmação:</strong> saber se tratamos seus dados;</li>
+            <li><strong>Acesso:</strong> obter uma cópia dos seus dados;</li>
+            <li><strong>Correção:</strong> corrigir dados incompletos ou desatualizados;</li>
+            <li><strong>Exclusão:</strong> solicitar a remoção dos seus dados;</li>
+            <li><strong>Portabilidade:</strong> exportar seus dados (disponível no menu "Exportar Dados");</li>
+            <li><strong>Revogação:</strong> retirar seu consentimento a qualquer momento.</li>
+        </ul>
+
+        <!-- 6. Contato -->
+        <h2>6. Contato</h2>
+        <p>
+            Se você tiver dúvidas sobre a exclusão de conta ou dados, entre em contato:
+        </p>
+
+        <div class="contact-box">
+            <p><strong>📧 E-mail:</strong> abasmith10@hotmail.com</p>
+            <p><strong>📱 WhatsApp:</strong> 98988490578</p>
+            <p><strong>🏢 Desenvolvedor:</strong> Kpeka apps</p>
+            <p><strong>📍 Endereço:</strong> RUA RIO BRANCO , 145, BAIRRO BEIRA RIO, MONCAO -MA</p>
+        </div>
+
+        <a href="mailto:abasmith10@hotmail.com?subject=Exclus%C3%A3o%20de%20Conta%20-%20Parcela%20F%C3%A1cil" class="btn-email">
+            📧 Solicitar Exclusão por E-mail
+        </a>
+
+        <!-- Rodapé -->
+        <div class="footer">
+            <p>© 2026 Parcela Fácil - Todos os direitos reservados.</p>
+            <p style="margin-top: 8px;">
+                <a href="politica-de-privacidade.html">Política de Privacidade</a> · 
+                <a href="#">Termos de Uso</a> · 
+                <a href="#">Contato</a>
+            </p>
+        </div>
+
+    </div>
+</body>
+</html>
